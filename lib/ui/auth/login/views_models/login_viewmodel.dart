@@ -1,0 +1,24 @@
+import 'package:curso_mvvm_youtube/data/repositories/auth/auth_repository.dart';
+import 'package:curso_mvvm_youtube/utils/command.dart';
+import 'package:curso_mvvm_youtube/utils/result.dart';
+
+class LoginViewmodel {
+  final AuthRepository _authRepository;
+
+   new({required this._authRepository});
+
+
+  late final login = Command1(_login);
+
+  Future<Result<void>> _login((String username, String password) credentials)  async{
+
+    final (username,password) = credentials;
+
+    final result = await _authRepository.login(username: username, password: password);
+
+  print(result.toString());
+
+  return result;
+
+  }
+}
